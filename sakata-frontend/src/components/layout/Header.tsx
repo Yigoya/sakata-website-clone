@@ -32,17 +32,12 @@ const Header: React.FC = () => {
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <div className="flex flex-col">
-              <span className="text-2xl font-bold tracking-wide">
-                <span className="text-green-600">S</span>
-                <span className="text-green-600">A</span>
-                <span className="text-green-600">K</span>
-                <span className="text-green-600">A</span>
-                <span className="text-green-600">T</span>
-                <span className="text-green-600">A</span>
+              <span className="text-2xl font-bold text-green-600 tracking-wide">
+                SAKATA
               </span>
               <span className="text-xs text-gray-500 tracking-widest">PASSION in Seed</span>
             </div>
@@ -59,9 +54,9 @@ const Header: React.FC = () => {
                   onMouseLeave={() => setAboutOpen(false)}
                 >
                   <button
-                    className={`px-4 py-2 rounded-full text-sm font-medium flex items-center gap-1 transition-colors ${
+                    className={`px-4 py-2 text-sm font-medium flex items-center gap-1 transition-colors ${
                       isActive(link.path)
-                        ? 'bg-green-600 text-white'
+                        ? 'text-green-600'
                         : 'text-gray-700 hover:text-green-600'
                     }`}
                   >
@@ -69,12 +64,12 @@ const Header: React.FC = () => {
                     <ChevronDown className="w-4 h-4" />
                   </button>
                   {aboutOpen && (
-                    <div className="absolute top-full left-0 bg-pink-600 rounded-lg shadow-lg py-2 min-w-48 z-50">
+                    <div className="absolute top-full left-0 mt-1 bg-white rounded-lg shadow-lg py-2 min-w-48 z-50 border">
                       {link.children.map((child) => (
                         <Link
                           key={child.path}
                           to={child.path}
-                          className="block px-4 py-2 text-white hover:bg-pink-700 text-sm"
+                          className="block px-4 py-2 text-gray-700 hover:bg-gray-50 text-sm"
                           onClick={() => setAboutOpen(false)}
                         >
                           {child.label}
@@ -87,9 +82,9 @@ const Header: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                  className={`px-4 py-2 text-sm font-medium transition-colors ${
                     isActive(link.path)
-                      ? 'bg-green-600 text-white'
+                      ? 'text-green-600'
                       : 'text-gray-700 hover:text-green-600'
                   }`}
                 >
@@ -105,7 +100,7 @@ const Header: React.FC = () => {
               <div className="relative">
                 <button
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center gap-2 px-4 py-2 bg-green-50 rounded-full text-sm font-medium text-green-700 hover:bg-green-100 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 hover:text-green-600 transition-colors"
                 >
                   <User className="w-4 h-4" />
                   {user.first_name}
@@ -116,7 +111,21 @@ const Header: React.FC = () => {
                     <div className="px-4 py-2 border-b">
                       <p className="text-sm font-medium">{user.first_name} {user.last_name}</p>
                       <p className="text-xs text-gray-500">{user.email}</p>
+                      {user.role === 'admin' && (
+                        <span className="inline-block mt-1 px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">
+                          Admin
+                        </span>
+                      )}
                     </div>
+                    {user.role === 'admin' && (
+                      <Link
+                        to="/admin"
+                        className="block px-4 py-2 text-sm text-green-600 hover:bg-green-50 font-medium"
+                        onClick={() => setUserMenuOpen(false)}
+                      >
+                        Admin Dashboard
+                      </Link>
+                    )}
                     <Link
                       to="/profile"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
@@ -133,14 +142,7 @@ const Header: React.FC = () => {
                   </div>
                 )}
               </div>
-            ) : (
-              <Link
-                to="/login"
-                className="px-4 py-2 bg-green-50 rounded-full text-sm font-medium text-green-700 hover:bg-green-100 transition-colors"
-              >
-                Sign In
-              </Link>
-            )}
+            ) : null}
             <Link
               to="/contact"
               className="px-6 py-2 bg-pink-600 text-white rounded-full text-sm font-medium hover:bg-pink-700 transition-colors"
@@ -151,35 +153,36 @@ const Header: React.FC = () => {
 
           {/* Mobile menu button */}
           <button
-            className="lg:hidden p-2"
+            className="lg:hidden p-2 rounded-xl hover:bg-gray-100 transition-colors"
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen ? <X className="w-6 h-6 text-gray-700" /> : <Menu className="w-6 h-6 text-gray-700" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t shadow-lg">
-          <nav className="px-4 py-4 space-y-2">
+        <div className="lg:hidden bg-white border-t border-gray-100 shadow-xl">
+          <nav className="px-4 py-6 space-y-2 max-h-[calc(100vh-5rem)] overflow-y-auto">
             {navLinks.map((link) =>
               link.children ? (
                 <div key={link.label}>
                   <button
                     onClick={() => setAboutOpen(!aboutOpen)}
-                    className="w-full text-left px-4 py-2 text-gray-700 font-medium flex items-center justify-between"
+                    className="w-full text-left px-4 py-3 text-gray-700 font-semibold flex items-center justify-between rounded-xl hover:bg-gray-50 transition-colors"
                   >
                     {link.label}
                     <ChevronDown className={`w-4 h-4 transition-transform ${aboutOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {aboutOpen && (
-                    <div className="pl-8 space-y-1">
+                    <div className="pl-4 mt-1 space-y-1">
                       {link.children.map((child) => (
                         <Link
                           key={child.path}
                           to={child.path}
-                          className="block py-2 text-gray-600 text-sm"
+                          className="block py-2.5 px-4 text-gray-600 text-sm font-medium rounded-lg hover:bg-green-50 hover:text-green-600 transition-colors"
                           onClick={() => setMobileOpen(false)}
                         >
                           {child.label}
@@ -192,22 +195,34 @@ const Header: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className="block px-4 py-2 text-gray-700 font-medium"
+                  className={`block px-4 py-3 rounded-xl font-semibold transition-all ${
+                    isActive(link.path)
+                      ? 'bg-gradient-to-r from-green-600 to-emerald-600 text-white'
+                      : 'text-gray-700 hover:bg-gray-50'
+                  }`}
                   onClick={() => setMobileOpen(false)}
                 >
                   {link.label}
                 </Link>
               )
             )}
-            <div className="pt-2 border-t space-y-2">
+            <div className="pt-4 border-t border-gray-100 space-y-2 mt-4">
               {user ? (
                 <>
-                  <div className="px-4 py-2 text-sm text-gray-500">
-                    Signed in as {user.first_name} {user.last_name}
+                  <div className="px-4 py-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                    <p className="text-sm font-semibold text-gray-900">{user.first_name} {user.last_name}</p>
+                    <p className="text-xs text-gray-500 mt-0.5">{user.email}</p>
                   </div>
+                  <Link
+                    to="/profile"
+                    className="block px-4 py-3 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-colors"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    My Profile
+                  </Link>
                   <button
                     onClick={() => { logout(); setMobileOpen(false); }}
-                    className="w-full text-left px-4 py-2 text-red-600 font-medium"
+                    className="w-full text-left px-4 py-3 text-red-600 font-semibold rounded-xl hover:bg-red-50 transition-colors"
                   >
                     Sign Out
                   </button>
@@ -215,7 +230,7 @@ const Header: React.FC = () => {
               ) : (
                 <Link
                   to="/login"
-                  className="block px-4 py-2 text-green-600 font-medium"
+                  className="block px-4 py-3 text-green-600 font-semibold rounded-xl hover:bg-green-50 transition-colors"
                   onClick={() => setMobileOpen(false)}
                 >
                   Sign In
@@ -223,7 +238,7 @@ const Header: React.FC = () => {
               )}
               <Link
                 to="/contact"
-                className="block px-4 py-2 bg-pink-600 text-white rounded-lg text-center font-medium"
+                className="block px-4 py-3 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-xl text-center font-semibold shadow-lg hover:from-pink-700 hover:to-rose-700 transition-all"
                 onClick={() => setMobileOpen(false)}
               >
                 Contact Us

@@ -1,142 +1,76 @@
 import React, { useState, useEffect } from 'react';
-import { servicesAPI, FlowerCategory } from '../api/client';
-import { Download, Flower2 } from 'lucide-react';
+import { contentAPI, FlowerSeed } from '../api/client';
 
-const flowerImages: Record<string, string> = {
-  'cut-flowers': 'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=400',
-  'pot-plants': 'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=400',
-  'bedding-plants': 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400',
-  'cuttings': 'https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?w=400',
-};
-
-const FlowerSeed: React.FC = () => {
-  const [flowers, setFlowers] = useState<FlowerCategory[]>([]);
+const FlowerSeedPage: React.FC = () => {
+  const [flowers, setFlowers] = useState<FlowerSeed[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    servicesAPI.getFlowers().then((res) => {
+    contentAPI.getFlowerSeeds().then((res) => {
       setFlowers(res.data);
       setLoading(false);
     }).catch(() => setLoading(false));
   }, []);
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-pink-500 to-pink-700 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl lg:text-6xl font-bold text-white mb-4">Professional Flowers</h1>
-          <p className="text-pink-100 text-lg max-w-2xl mx-auto">
-            Premium flower seed varieties for commercial growers and professional landscapers
-          </p>
+    <div className="min-h-screen bg-white">
+      {/* Hero Section with Pink Wave */}
+      <section className="relative bg-white py-20 overflow-hidden">
+        {/* Pink Curved Wave Background */}
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
+          <svg className="absolute top-0 left-0 w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice">
+            <path
+              d="M 0,0 L 0,350 Q 200,300 400,280 T 800,220 L 1440,180 L 1440,0 Z"
+              fill="url(#pinkGradientFlower)"
+              opacity="0.4"
+            />
+            <defs>
+              <linearGradient id="pinkGradientFlower" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#fce7f3" />
+                <stop offset="50%" stopColor="#fbcfe8" />
+                <stop offset="100%" stopColor="#f9a8d4" />
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
-      </section>
 
-      {/* Flower Categories */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <h1 className="text-5xl font-bold text-green-600 text-center mb-16">
+            Flowers
+          </h1>
+
+          {/* Flowers Grid - Simple Layout */}
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="bg-gray-100 rounded-2xl h-64 animate-pulse" />
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="animate-pulse">
+                  <div className="w-full aspect-square bg-gray-200 rounded-3xl mb-4"></div>
+                  <div className="h-4 bg-gray-200 rounded w-3/4 mx-auto"></div>
+                </div>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {flowers.map((flower) => (
-                <div
-                  key={flower.id}
-                  className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border cursor-pointer"
-                >
-                  <div className="h-48 overflow-hidden bg-gray-100">
+                <div key={flower.id} className="text-center">
+                  <div className="w-full aspect-square rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow mb-4">
                     <img
-                      src={flowerImages[flower.slug] || 'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=400'}
+                      src={flower.image_url}
                       alt={flower.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="p-6 text-center">
-                    <Flower2 className="w-8 h-8 text-pink-500 mx-auto mb-3" />
-                    <h3 className="text-lg font-bold text-gray-900 group-hover:text-pink-600 transition-colors">
-                      {flower.name}
-                    </h3>
-                    <p className="text-gray-600 text-sm mt-2">{flower.description}</p>
-                  </div>
+                  <h3 className="text-green-600 font-semibold text-lg">
+                    {flower.name}
+                  </h3>
                 </div>
               ))}
             </div>
           )}
         </div>
       </section>
-
-      {/* Download Catalogue */}
-      <section className="py-16 bg-pink-50">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <Download className="w-12 h-12 text-pink-600 mx-auto mb-4" />
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Download Our Flower Catalogues</h2>
-          <p className="text-gray-600 mb-6">
-            Explore our complete range of professional flower varieties with detailed specifications.
-          </p>
-          <button className="px-8 py-3 bg-pink-600 text-white rounded-full font-medium hover:bg-pink-700 transition-colors">
-            Download PDF Catalogue
-          </button>
-        </div>
-      </section>
-
-      {/* Distributor Map */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Flower Seed Distributor Map</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-            <div>
-              <h3 className="text-xl font-bold text-pink-600 mb-4">National Distributors</h3>
-              <div className="space-y-4">
-                <div className="bg-white rounded-xl p-4 border shadow-sm">
-                  <h4 className="font-semibold text-gray-900">Ball Straathof</h4>
-                  <p className="text-sm text-gray-600">1550 Printech Avenue, Honeydew</p>
-                  <p className="text-sm text-gray-600">Tel: 011 794 2316</p>
-                </div>
-                <div className="bg-white rounded-xl p-4 border shadow-sm">
-                  <h4 className="font-semibold text-gray-900">Interseeds</h4>
-                  <p className="text-sm text-gray-600">Hercules, Pretoria</p>
-                  <p className="text-sm text-gray-600">Tel: 012 376 4287</p>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-pink-600 mb-4">Regional Distributors</h3>
-              <div className="space-y-4">
-                <div className="bg-white rounded-xl p-4 border shadow-sm">
-                  <h4 className="font-semibold text-gray-900">Garden Thyme Nursery</h4>
-                  <p className="text-sm text-gray-600">141 Inanda Rd, Waterfall, Durban</p>
-                  <p className="text-sm text-gray-600">Tel: +27 66 289 2384</p>
-                </div>
-                <div className="bg-white rounded-xl p-4 border shadow-sm">
-                  <h4 className="font-semibold text-gray-900">Floriseeds CC</h4>
-                  <p className="text-sm text-gray-600">Barrydale</p>
-                  <p className="text-sm text-gray-600">Cell: 083 627 4511</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Disclaimer */}
-      <section className="py-8 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4">
-          <p className="text-xs text-gray-500 text-center">
-            Disclaimer: All information given is intended for general guidance only and is believed to be accurate.
-            Cultural details are based on Northern Hemisphere conditions and Sakata cannot be held responsible for
-            any crop damage related to the information given herein.
-          </p>
-        </div>
-      </section>
     </div>
   );
 };
 
-export default FlowerSeed;
+export default FlowerSeedPage;

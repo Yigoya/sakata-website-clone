@@ -13,6 +13,12 @@ import Register from './pages/Register';
 import Careers from './pages/Careers';
 import CSR from './pages/CSR';
 import Profile from './pages/Profile';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import HeroSlidesAdmin from './pages/admin/HeroSlidesAdmin';
+import NewsAdmin from './pages/admin/NewsAdmin';
+import VegetableSeedsAdmin from './pages/admin/VegetableSeedsAdmin';
+import FlowerSeedsAdmin from './pages/admin/FlowerSeedsAdmin';
+import GrowingGuidesAdmin from './pages/admin/GrowingGuidesAdmin';
 
 function App() {
   return (
@@ -33,6 +39,14 @@ function App() {
             <Route path="/careers" element={<Careers />} />
             <Route path="/csr" element={<CSR />} />
             <Route path="/profile" element={<Profile />} />
+            
+            {/* Admin Routes */}
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/hero-slides" element={<HeroSlidesAdmin />} />
+            <Route path="/admin/news" element={<NewsAdmin />} />
+            <Route path="/admin/vegetable-seeds" element={<VegetableSeedsAdmin />} />
+            <Route path="/admin/flower-seeds" element={<FlowerSeedsAdmin />} />
+            <Route path="/admin/growing-guides" element={<GrowingGuidesAdmin />} />
           </Routes>
         </Layout>
       </Router>

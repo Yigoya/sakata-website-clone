@@ -19,19 +19,39 @@ const todaySections = [
 
 const About: React.FC = () => {
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-green-600 to-green-800 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl lg:text-6xl font-bold text-white mb-4">About Us</h1>
-          <p className="text-green-100 text-lg max-w-2xl mx-auto">
+    <div className="min-h-screen">
+      {/* Hero Section with Pink Wave Background */}
+      <section className="relative bg-white py-16 overflow-hidden">
+        {/* Pink Curved Wave Background */}
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
+          <svg className="absolute top-0 left-0 w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice">
+            <path
+              d="M 0,0 L 0,350 Q 200,300 400,280 T 800,220 L 1440,180 L 1440,0 Z"
+              fill="url(#pinkGradientAbout)"
+              opacity="0.4"
+            />
+            <defs>
+              <linearGradient id="pinkGradientAbout" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#fce7f3" />
+                <stop offset="50%" stopColor="#fbcfe8" />
+                <stop offset="100%" stopColor="#f9a8d4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <h1 className="text-5xl font-bold text-green-600 text-center mb-4">
+            About Us
+          </h1>
+          <p className="text-pink-600 text-lg text-center max-w-2xl mx-auto">
             Becoming Sakata Seed Southern Africa and who we are today
           </p>
         </div>
       </section>
 
       {/* Timeline */}
-      <section className="py-20">
+      <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4">
           <div className="relative">
             <div className="absolute left-8 lg:left-1/2 top-0 bottom-0 w-0.5 bg-green-200 -translate-x-1/2" />
@@ -65,7 +85,7 @@ const About: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {todaySections.map((section, idx) => (
-              <div key={idx} className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
+              <div key={idx} className="bg-white rounded-3xl p-8 shadow-sm hover:shadow-md transition-shadow">
                 <h3 className="text-xl font-bold text-green-600 mb-4">{section.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{section.content}</p>
               </div>
@@ -75,7 +95,7 @@ const About: React.FC = () => {
       </section>
 
       {/* Discover More */}
-      <section className="py-20">
+      <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Discover More About Sakata</h2>
           <p className="text-gray-600 mb-8">
@@ -87,7 +107,7 @@ const About: React.FC = () => {
               href="https://www.sakata.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-green-600 text-white rounded-full font-medium hover:bg-green-700 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-green-600 text-white rounded-full font-medium hover:bg-green-700 transition-colors"
             >
               Sakata EMEA Group <ExternalLink className="w-4 h-4" />
             </a>
@@ -95,7 +115,7 @@ const About: React.FC = () => {
               href="https://www.sakata.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-pink-600 text-white rounded-full font-medium hover:bg-pink-700 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-pink-600 text-white rounded-full font-medium hover:bg-pink-700 transition-colors"
             >
               Sakata Seed Corporation <ExternalLink className="w-4 h-4" />
             </a>

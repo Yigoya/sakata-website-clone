@@ -30,19 +30,38 @@ const initiatives = [
 
 const CSR: React.FC = () => {
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-pink-500 to-pink-700 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl lg:text-6xl font-bold text-white mb-4">Corporate Social Responsibility</h1>
-          <p className="text-pink-100 text-lg max-w-2xl mx-auto">
+    <div className="min-h-screen">
+      {/* Hero Section with Pink Wave Background */}
+      <section className="relative bg-white py-16 overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
+          <svg className="absolute top-0 left-0 w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice">
+            <path
+              d="M 0,0 L 0,250 Q 200,200 400,180 T 800,150 L 1440,120 L 1440,0 Z"
+              fill="url(#pinkGradient)"
+              opacity="0.5"
+            />
+            <defs>
+              <linearGradient id="pinkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#fce7f3" />
+                <stop offset="50%" stopColor="#fbcfe8" />
+                <stop offset="100%" stopColor="#f9a8d4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <h1 className="text-5xl font-bold text-green-600 text-center mb-4">
+            Corporate Social Responsibility
+          </h1>
+          <p className="text-pink-600 text-lg text-center max-w-2xl mx-auto">
             Making a positive impact in our communities and environment
           </p>
         </div>
       </section>
 
       {/* Mission */}
-      <section className="py-16">
+      <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">Our Commitment</h2>
           <p className="text-gray-600 text-lg leading-relaxed">
@@ -61,7 +80,7 @@ const CSR: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {initiatives.map((initiative, idx) => (
-              <div key={idx} className="bg-white rounded-2xl overflow-hidden shadow-sm border hover:shadow-lg transition-shadow">
+              <div key={idx} className="bg-white rounded-3xl overflow-hidden shadow-sm border hover:shadow-md transition-shadow">
                 <div className="h-48 overflow-hidden">
                   <img src={initiative.image} alt={initiative.title} className="w-full h-full object-cover" />
                 </div>
@@ -81,7 +100,7 @@ const CSR: React.FC = () => {
       </section>
 
       {/* Stats */}
-      <section className="py-16">
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[

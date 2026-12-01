@@ -19,19 +19,38 @@ const benefits = [
 
 const Careers: React.FC = () => {
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-green-600 to-green-800 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl lg:text-6xl font-bold text-white mb-4">Careers</h1>
-          <p className="text-green-100 text-lg max-w-2xl mx-auto">
+    <div className="min-h-screen">
+      {/* Hero Section with Pink Wave Background */}
+      <section className="relative bg-white py-16 overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
+          <svg className="absolute top-0 left-0 w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice">
+            <path
+              d="M 0,0 L 0,250 Q 200,200 400,180 T 800,150 L 1440,120 L 1440,0 Z"
+              fill="url(#pinkGradient)"
+              opacity="0.5"
+            />
+            <defs>
+              <linearGradient id="pinkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#fce7f3" />
+                <stop offset="50%" stopColor="#fbcfe8" />
+                <stop offset="100%" stopColor="#f9a8d4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <h1 className="text-5xl font-bold text-green-600 text-center mb-4">
+            Careers
+          </h1>
+          <p className="text-pink-600 text-lg text-center max-w-2xl mx-auto">
             Join our team and help shape the future of agriculture in Southern Africa
           </p>
         </div>
       </section>
 
       {/* Why Join Us */}
-      <section className="py-16">
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Why Join Sakata?</h2>
@@ -42,7 +61,7 @@ const Careers: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {benefits.map((benefit, idx) => (
-              <div key={idx} className="text-center p-8 bg-white rounded-2xl shadow-sm border hover:shadow-lg transition-shadow">
+              <div key={idx} className="text-center p-8 bg-white rounded-3xl shadow-sm border hover:shadow-md transition-shadow">
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <benefit.icon className="w-8 h-8 text-green-600" />
                 </div>
@@ -65,7 +84,7 @@ const Careers: React.FC = () => {
             {openPositions.map((position) => (
               <div
                 key={position.id}
-                className="bg-white rounded-xl p-6 shadow-sm border hover:shadow-lg transition-shadow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                className="bg-white rounded-3xl p-6 shadow-sm border hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
               >
                 <div>
                   <h3 className="text-lg font-bold text-gray-900">{position.title}</h3>
@@ -94,7 +113,7 @@ const Careers: React.FC = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16">
+      <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Don't See the Right Fit?</h2>
           <p className="text-gray-600 mb-6">
